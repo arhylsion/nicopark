@@ -1,0 +1,10 @@
+# Godot-specific ignores
+.godot/
+/android/
+/build/
+
+# Editor/OS temporary files
+*.tmp
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3 uid="uid://df2h4r2x8s4v"]
+
+[ext_resource type="Script" path="res://finish.gd" id="1_1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(24, 48)
+
+[node name="Finish" type="Area2D"]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="WarningLabel" type="Label" parent="."]
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 60.0
+offset_bottom = -37.0
+theme_override_colors/font_color = Color(1.0, 0.25, 0.3, 1.0)
+theme_override_font_sizes/font_size = 12
+text = "NEED 8 COINS!"
+horizontal_alignment = 1
+vertical_alignment = 1

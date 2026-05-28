@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://df7h4r2x8s4v"]
+
+[ext_resource type="Script" path="res://player.gd" id="1_1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(32, 32)
+
+[node name="Player" type="RigidBody2D"]
+collision_layer = 2
+lock_rotation = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1")
