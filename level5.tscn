@@ -1,18 +1,18 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://bdrytohamesbt"]
 
-[ext_resource type="Script" path="res://level1.gd" id="1_1"]
+[ext_resource type="Script" uid="uid://cado2868weofn" path="res://level1.gd" id="1_1"]
 [ext_resource type="PackedScene" uid="uid://df1h4r2x8s4v" path="res://pause_menu.tscn" id="2_2"]
 
-[node name="Level5" type="Node2D"]
+[node name="Level5" type="Node2D" unique_id=1037341064]
 script = ExtResource("1_1")
 
-[node name="TileMap" type="TileMap" parent="."]
-cell_quadrant_size = 32
+[node name="TileMap" type="TileMap" parent="." unique_id=464123889]
+rendering_quadrant_size = 32
 format = 2
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1240515848]
 
-[node name="UI" type="Control" parent="CanvasLayer"]
+[node name="UI" type="Control" parent="CanvasLayer" unique_id=1218709201]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,18 +20,18 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ScoreLabel" type="Label" parent="CanvasLayer/UI"]
+[node name="ScoreLabel" type="Label" parent="CanvasLayer/UI" unique_id=569842029]
 layout_mode = 0
 offset_left = 25.0
 offset_top = 20.0
 offset_right = 200.0
 offset_bottom = 55.0
-theme_override_colors/font_color = Color(0.2, 0.18, 0.15, 1.0)
+theme_override_colors/font_color = Color(0.2, 0.18, 0.15, 1)
 theme_override_font_sizes/font_size = 24
 text = "SCORE: 0"
 vertical_alignment = 1
 
-[node name="PauseButton" type="Button" parent="CanvasLayer/UI"]
+[node name="PauseButton" type="Button" parent="CanvasLayer/UI" unique_id=856874913]
 custom_minimum_size = Vector2(100, 40)
 layout_mode = 1
 anchors_preset = 1
@@ -45,5 +45,5 @@ grow_horizontal = 0
 theme_override_font_sizes/font_size = 16
 text = "PAUSE"
 
-[node name="PauseMenu" parent="CanvasLayer" instance=ExtResource("2_2")]
+[node name="PauseMenu" parent="CanvasLayer" unique_id=477062582 instance=ExtResource("2_2")]
 visible = false

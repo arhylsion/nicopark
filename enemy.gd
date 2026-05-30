@@ -1,5 +1,6 @@
 extends RigidBody2D
 
+# kecepatan dan jarak enemy
 @export var patrol_speed := 90.0
 @export var patrol_distance := 180.0
 

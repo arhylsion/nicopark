@@ -5,6 +5,7 @@ extends Node2D
 @export var finish_scene = preload("res://finish.tscn")
 @export var player_scene = preload("res://player.tscn")
 
+# set default 
 var score := 0
 var respawn_point := Vector2(0.0, 500.0)
 var level_number := 1
@@ -273,6 +274,7 @@ func spawn_level_elements() -> void:
 	finish.global_position = finish_pos
 	add_child(finish)
 
+# tambahkan score 
 func add_score(amount: int, pos: Vector2 = Vector2.ZERO) -> void:
 	score += amount
 	update_ui()
@@ -284,7 +286,8 @@ func get_score() -> int:
 	return score
 
 func update_ui() -> void:
-	score_label.text = "LEVEL " + str(level_number) + "  |  SCORE: " + str(score) + " / " + str(get_required_score())
+	score_label.text = "LEVEL " + str(level_number) + "  |  SCORE: " + str(score) + " / " + str(get_required_score()) + " 
+	MAX COIN " + str(max_score())
 
 func spawn_coin_particles(pos: Vector2) -> void:
 	var p = CPUParticles2D.new()
@@ -306,9 +309,18 @@ func spawn_coin_particles(pos: Vector2) -> void:
 	
 	await get_tree().create_timer(0.6).timeout
 	p.queue_free()
+	
+	
 
-func get_required_score() -> int:
+	
+	
+func max_score() -> int:
 	return 10
+
+# membutuhkan 8 koin untuk next level
+func get_required_score() -> int:
+	return 8
+
 
 func go_to_next_level() -> void:
 	call_deferred("_change_scene_deferred")
@@ -321,6 +333,7 @@ func _change_scene_deferred() -> void:
 		AudioManager.final_score = score
 		get_tree().change_scene_to_file("res://win_scene.tscn")
 
+# shake camera jika mati
 func shake_camera(duration: float, intensity: float) -> void:
 	if not game_camera: return
 	var elapsed := 0.0
@@ -334,6 +347,7 @@ func shake_camera(duration: float, intensity: float) -> void:
 		await get_tree().process_frame
 	game_camera.offset = original_offset
 
+# respawn player
 func respawn_player() -> void:
 	AudioManager.play_hit()
 	shake_camera(0.4, 8.0)
@@ -341,6 +355,8 @@ func respawn_player() -> void:
 	player.set_deferred("global_position", respawn_point)
 	player.set_deferred("linear_velocity", Vector2.ZERO)
 	player.set_deferred("angular_velocity", 0.0)
-
+	
+	
+# pause toggle 
 func _on_pause_pressed() -> void:
 	pause_menu.toggle_pause()

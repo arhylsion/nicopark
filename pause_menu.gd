@@ -3,6 +3,7 @@ extends Control
 @onready var resume_button: Button = $Panel/VBox/ResumeButton
 @onready var menu_button: Button = $Panel/VBox/MenuButton
 
+# pause menu
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	visible = false
@@ -34,6 +35,7 @@ func _on_resume_pressed() -> void:
 func _on_menu_pressed() -> void:
 	get_tree().paused = false
 	AudioManager.play_coin()
+	# mainkan musik di main menu
 	get_tree().change_scene_to_file("res://main_menu.tscn")
 
 func _scale_button(btn: Button, target_scale: Vector2) -> void:

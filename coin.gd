@@ -9,6 +9,7 @@ func _process(delta: float) -> void:
 	anim_time += delta
 	queue_redraw()
 
+# jika body player mengenai coin maka tambahkan score
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player" or body.has_method("die"):
 		var level = get_tree().current_scene
@@ -17,6 +18,7 @@ func _on_body_entered(body: Node2D) -> void:
 		AudioManager.play_coin()
 		call_deferred("queue_free")
 
+# menggambar coin
 func _draw() -> void:
 	var rotation_scale = abs(cos(anim_time * 4.0))
 	var float_offset = sin(anim_time * 5.0) * 4.0

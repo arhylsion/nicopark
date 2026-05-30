@@ -4,6 +4,7 @@ extends Control
 @onready var quit_button: Button = $VBox/QuitButton
 
 func _ready() -> void:
+	# mainkan musik di main menu
 	AudioManager.play_menu_bgm()
 	
 	await get_tree().process_frame
@@ -20,6 +21,7 @@ func _ready() -> void:
 
 func _on_play_pressed() -> void:
 	AudioManager.play_coin()
+	# jika play button di klik direct ke scene level 1
 	get_tree().change_scene_to_file("res://level1.tscn")
 
 func _on_quit_pressed() -> void:

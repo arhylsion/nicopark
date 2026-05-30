@@ -28,7 +28,8 @@ func _handle_finish() -> void:
 	var level = get_tree().current_scene
 	if level and level.has_method("get_score"):
 		var score = level.get_score()
-		var required = 10
+		# minimal 8 coin dibutuhkan
+		var required = 8
 		if level.has_method("get_required_score"):
 			required = level.get_required_score()
 			
@@ -38,7 +39,7 @@ func _handle_finish() -> void:
 		else:
 			show_warning = true
 			warning_timer = 2.0
-			warning_label.text = "NEED " + str(required) + " COINS!"
+			warning_label.text = "NEED MINIMAL " + str(required) + " COINS!"
 
 func _draw() -> void:
 	draw_rect(Rect2(-2, -32, 4, 48), Color(0.65, 0.65, 0.7))

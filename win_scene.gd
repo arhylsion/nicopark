@@ -4,10 +4,17 @@ extends Control
 @onready var menu_button: Button = $MenuButton
 
 func _ready() -> void:
+	# mainkan musik win  
 	AudioManager.play_win_bgm()
 	
-	score_label.text = "FINAL SCORE: " + str(AudioManager.final_score) + " / 10"
+	# tambahkan teks di win_scene meliputi :
+	# 1. Final score
+	# 2. Jumlah coin yang terkumpul
+	# 3. Jumlah coin yang bisa di ambil
+	score_label.text = "FINAL SCORE: " + str(AudioManager.final_score) + " / 8" + "
+	MAX COIN " + " 10 "
 	
+	# kalo button menu di klik maka direct ke main menu
 	menu_button.pressed.connect(_on_menu_pressed)
 	
 	await get_tree().process_frame

@@ -3,6 +3,7 @@ extends Node
 var final_score := 0
 var bgm_player: AudioStreamPlayer
 
+# musik dari assets/
 var bgm_menu = preload("res://assets/audio/bgm_menu.wav")
 var bgm_level = preload("res://assets/audio/bgm_level.wav")
 var bgm_win = preload("res://assets/audio/bgm_win.wav")

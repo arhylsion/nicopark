@@ -2,6 +2,7 @@ extends RigidBody2D
 
 signal died
 
+# kecepatan dan tinggi player
 @export var speed := 280.0
 @export var jump_force := 600.0
 
@@ -28,6 +29,7 @@ func _ready() -> void:
 	raycast.collision_mask = 1
 	add_child(raycast)
 
+# setup inputs untuk movement player
 func _setup_inputs() -> void:
 	var inputs = {
 		"move_left": [KEY_A, KEY_LEFT],
@@ -44,6 +46,7 @@ func _setup_inputs() -> void:
 				ev.physical_keycode = key
 				InputMap.action_add_event(action, ev)
 
+# gravitasi dan agar objek tidak melayang
 func _physics_process(delta: float) -> void:
 	is_on_ground = raycast.is_colliding()
 	if is_on_ground:
@@ -65,6 +68,7 @@ func _physics_process(delta: float) -> void:
 		else:
 			anim_state = "jump"
 			
+	# action untuk melompat
 	if Input.is_action_just_pressed("jump"):
 		if is_on_ground:
 			linear_velocity.y = -jump_force
@@ -85,6 +89,7 @@ func die() -> void:
 func _draw() -> void:
 	anim_time += get_process_delta_time()
 	
+	# karakter kostumisasi
 	var body_color = Color(0.95, 0.55, 0.65)
 	var eye_color = Color(1.0, 1.0, 1.0)
 	var pupil_color = Color(0.2, 0.18, 0.22)
